@@ -1,0 +1,147 @@
+<html>
+<head>
+    <title>Credit Classification Predictor</title>
+</head>
+<body>
+    <div class="login">
+        <h1>Credit Risk Classification</h1>
+
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+
+            <h2><legend>Enter Customer Details</legend></h2>
+
+            <!-- Numerical Inputs -->
+            <div>
+                <label>Delay from Due Date</label>
+                <input type="number" name="Delay_from_due_date" required>
+            </div>
+
+            <div>
+                <label>Number of Delayed Payments</label>
+                <input type="number" name="Num_of_Delayed_Payment" required>
+            </div>
+
+            <div>
+                <label>Number of Credit Inquiries</label>
+                <input type="number" name="Num_Credit_Inquiries" required>
+            </div>
+
+            <div>
+                <label>Credit Utilization Ratio</label>
+                <input type="number" step="any" name="Credit_Utilization_Ratio" required>
+            </div>
+
+            <div>
+                <label>Credit History Age</label>
+                <input type="number" name="Credit_History_Age" required>
+            </div>
+
+            <div>
+                <label>Amount Invested Monthly</label>
+                <input type="number" step="any" name="Amount_invested_monthly" required>
+            </div>
+
+            <div>
+                <label>Monthly Balance</label>
+                <input type="number" step="any" name="Monthly_Balance" required>
+            </div>
+
+            <div>
+                <label>Age</label>
+                <input type="number" name="Age" required>
+            </div>
+
+            <div>
+                <label>Annual Income</label>
+                <input type="number" step="any" name="Annual_Income" required>
+            </div>
+
+            <div>
+                <label>Number of Bank Accounts</label>
+                <input type="number" name="Num_Bank_Accounts" required>
+            </div>
+
+            <div>
+                <label>Number of Credit Cards</label>
+                <input type="number" name="Num_Credit_Card" required>
+            </div>
+
+            <div>
+                <label>Interest Rate</label>
+                <input type="number" step="any" name="Interest_Rate" required>
+            </div>
+
+            <div>
+                <label>Number of Loans</label>
+                <input type="number" name="Num_of_Loan" required>
+            </div>
+
+            <div>
+                <label>Monthly Inhand Salary</label>
+                <input type="number" step="any" name="Monthly_Inhand_Salary" required>
+            </div>
+
+            <div>
+                <label>Changed Credit Limit</label>
+                <input type="number" step="any" name="Changed_Credit_Limit" required>
+            </div>
+
+            <div>
+                <label>Outstanding Debt</label>
+                <input type="number" step="any" name="Outstanding_Debt" required>
+            </div>
+
+            <div>
+                <label>Total EMI per Month</label>
+                <input type="number" step="any" name="Total_EMI_per_month" required>
+            </div>
+
+            <!-- Categorical Inputs -->
+
+            <div>
+                <label>Payment of Minimum Amount</label>
+                <select name="Payment_of_Min_Amount" required>
+                    <option value="">Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Credit Mix</label>
+                <select name="Credit_Mix" required>
+                    <option value="">Select</option>
+                    <option value="Bad">Bad</option>
+                    <option value="Standard">Standard</option>
+                    <option value="Good">Good</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Payment Behaviour</label>
+                <select name="Payment_Behaviour" required>
+                    <option value="">Select</option>
+                    <option value="Low_spent_Small_value_payments">Low spent Small value payments</option>
+                    <option value="Low_spent_Medium_value_payments">Low spent Medium value payments</option>
+                    <option value="Low_spent_Large_value_payments">Low spent Large value payments</option>
+                    <option value="High_spent_Small_value_payments">High spent Small value payments</option>
+                    <option value="High_spent_Medium_value_payments">High spent Medium value payments</option>
+                    <option value="High_spent_Large_value_payments">High spent Large value payments</option>
+                </select>
+            </div>
+
+            <br>
+
+            <div>
+                <input type="submit" value="Predict Credit Class">
+            </div>
+
+        </form>
+
+        <h2>
+            Prediction: {{ results }}
+        </h2>
+
+    </div>
+</body>
+</html>
