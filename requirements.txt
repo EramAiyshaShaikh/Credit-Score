@@ -4,4 +4,8 @@ numpy
 pandas
 scikit-learn
 dill
+boto3
+python-dotenv
+xgboost
+catboost
 #-e .

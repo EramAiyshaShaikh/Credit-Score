@@ -1,0 +1,7 @@
+{
+    "timestamp": "2026-04-02T15:36:54.126834",
+    "model_accuracy": 0.670968387354942,
+    "model_s3_path": "s3://credit-score-ml-bucket/models/model.pkl",
+    "preprocessor_s3_path": "s3://credit-score-ml-bucket/models/preprocessor.pkl",
+    "status": "success"
+}

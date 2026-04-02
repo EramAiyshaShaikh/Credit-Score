@@ -1,31 +1,85 @@
-import os,sys
+import os
+import sys
 import pandas as pd
 from src.exception import CustomException
 from src.utils import load_object
+from src.logger import logging
+
 
 class PredictPipeline:
-    def __init__(self):
-        pass
+    def __init__(self, use_s3=False):
+        """
+        Initialize prediction pipeline
+        
+        Args:
+            use_s3 (bool): If True, load models from S3. Otherwise load from local.
+        """
+        self.use_s3 = use_s3
+        if use_s3:
+            from src.components.model_pusher import ModelPusher
+            self.model_pusher = ModelPusher()
 
-    def predict(Self,features):
+    def predict(self, features):
         try:
-            model_path=os.path.join('artifacts','model.pkl')
-            preprocessor_path=os.path.join('artifacts','preprocessor.pkl')
-
-            print('before loading')
+            if self.use_s3:
+                return self._predict_from_s3(features)
+            else:
+                return self._predict_from_local(features)
+        
+        except Exception as e:
+            raise CustomException(e, sys)
+    
+    def _predict_from_local(self, features):
+        """Load models from local artifacts folder"""
+        try:
+            logging.info("Loading models from local artifacts")
+            model_path = os.path.join('artifacts', 'model.pkl')
+            preprocessor_path = os.path.join('artifacts', 'preprocessor.pkl')
             
-            model=load_object(file_path=model_path)
-            preprocessor=load_object(file_path=preprocessor_path)
-
-            print('After loading')
-
-            data_scaled=preprocessor.transform(features)
-            preds=model.predict(data_scaled)
-
+            logging.info('Loading model and preprocessor from local')
+            model = load_object(file_path=model_path)
+            preprocessor = load_object(file_path=preprocessor_path)
+            
+            logging.info('Models loaded. Making predictions')
+            data_scaled = preprocessor.transform(features)
+            preds = model.predict(data_scaled)
+            
             return preds
         
         except Exception as e:
-            raise CustomException(e,sys)    
+            logging.error(f"Error in local prediction: {str(e)}")
+            raise CustomException(e, sys)
+    
+    def _predict_from_s3(self, features):
+        """Load models from S3"""
+        try:
+            logging.info("Loading models from S3")
+            
+            # Create local temp paths
+            temp_model_path = os.path.join('artifacts', 'model_temp.pkl')
+            temp_preprocessor_path = os.path.join('artifacts', 'preprocessor_temp.pkl')
+            
+            # Download from S3
+            self.model_pusher.pull_model_from_s3(temp_model_path, temp_preprocessor_path)
+            
+            logging.info('Models loaded from S3. Making predictions')
+            model = load_object(file_path=temp_model_path)
+            preprocessor = load_object(file_path=temp_preprocessor_path)
+            
+            data_scaled = preprocessor.transform(features)
+            preds = model.predict(data_scaled)
+            
+            # Clean up temp files
+            if os.path.exists(temp_model_path):
+                os.remove(temp_model_path)
+            if os.path.exists(temp_preprocessor_path):
+                os.remove(temp_preprocessor_path)
+            
+            return preds
+        
+        except Exception as e:
+            logging.error(f"Error in S3 prediction: {str(e)}")
+            raise CustomException(e, sys)    
         
 class CustomData:
     def __init__(self, 
